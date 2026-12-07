@@ -6,6 +6,12 @@ CREATE TABLE IF NOT EXISTS user_sync (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS categories (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    description TEXT
+);
+
 CREATE TABLE IF NOT EXISTS products (
     id BIGSERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -13,6 +19,7 @@ CREATE TABLE IF NOT EXISTS products (
     price NUMERIC(10, 2) NOT NULL,
     stock INTEGER NOT NULL DEFAULT 0,
     image_url VARCHAR(500),
+    category_id BIGINT REFERENCES categories(id) ON DELETE SET NULL,
     created_by VARCHAR(255)
 );
 
