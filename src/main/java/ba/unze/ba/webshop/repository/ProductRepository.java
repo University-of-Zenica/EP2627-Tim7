@@ -11,13 +11,13 @@ import java.util.List;
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
     @Query("""
-        SELECT p FROM Product p
-        LEFT JOIN FETCH p.category c
-        WHERE (:name IS NULL OR LOWER(p.name) LIKE LOWER(CONCAT('%', :name, '%')))
-          AND (:categoryId IS NULL OR c.id = :categoryId)
-          AND (:minPrice IS NULL OR p.price >= :minPrice)
-          AND (:maxPrice IS NULL OR p.price <= :maxPrice)
-    """)
+    SELECT p FROM Product p
+    LEFT JOIN FETCH p.category c
+    WHERE (CAST(:name AS string) IS NULL OR LOWER(p.name) LIKE LOWER(CONCAT('%', CAST(:name AS string), '%')))
+      AND (:categoryId IS NULL OR c.id = :categoryId)
+      AND (:minPrice IS NULL OR p.price >= :minPrice)
+      AND (:maxPrice IS NULL OR p.price <= :maxPrice)
+""")
     List<Product> searchProducts(
             @Param("name") String name,
             @Param("categoryId") Long categoryId,
