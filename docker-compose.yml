@@ -11,16 +11,17 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
-
   keycloak:
     image: quay.io/keycloak/keycloak:26.0.0
     container_name: webshop-keycloak
-    command: start-dev
+    command: start-dev --import-realm
     environment:
       KEYCLOAK_ADMIN: admin
-      KEYCLOAK_ADMIN_PASSWORD: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin               //za admina webshopa sifra je Admin.123
     ports:
       - "8081:8080"
+    volumes:
+      - ./docker/realm-export.json:/opt/keycloak/data/import/realm-export.json
     depends_on:
       - postgres
 
