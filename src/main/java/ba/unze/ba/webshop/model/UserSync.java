@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "users_sync")
+@Table(name = "user_sync")
 public class UserSync {
 
     @Id
