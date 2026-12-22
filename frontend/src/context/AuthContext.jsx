@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import {
+import keycloak, {
     initKeycloak,
     getUserInfo,
     getToken,
@@ -18,6 +18,22 @@ export const AuthProvider = ({ children }) => {
     const [token, setToken] = useState(null);
 
     useEffect(() => {
+        keycloak.onTokenExpired = () => {
+            keycloak
+                .updateToken(30)
+                .then((refreshed) => {
+                    if (refreshed) {
+                        console.log('Token automatski osvježen preko onTokenExpired.');
+                        setToken(getToken());
+                        setUser(getUserInfo());
+                    }
+                })
+                .catch(() => {
+                    console.warn('Refresh token je istekao, potrebna ponovna prijava.');
+                    keycloak.logout();
+                });
+        };
+
         initKeycloak((authenticated) => {
             setIsAuthenticated(authenticated);
             if (authenticated) {

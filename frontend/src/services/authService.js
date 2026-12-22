@@ -53,4 +53,25 @@ export const getUserInfo = () => {
     };
 };
 
+/**
+ * Osvježava token ako ističe za manje od minValidity sekundi (default 30s).
+ */
+export const refreshToken = async (minValidity = 30) => {
+    try {
+        if (!keycloak.authenticated) {
+            return null;
+        }
+        const refreshed = await keycloak.updateToken(minValidity);
+        if (refreshed) {
+            console.log('Keycloak token je uspješno osvježen.');
+        }
+        return keycloak.token;
+    } catch (error) {
+        console.error('Neuspješno osvježavanje tokena:', error);
+        // Ako je istekao i refresh token, odjavi korisnika ili ga pošalji na login
+        keycloak.login();
+        return null;
+    }
+};
+
 export default keycloak;
