@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables (tajne i lokalne konfiguracije)
+.env
+.env.*
+!.env.example
+
+# Windows
+Thumbs.db
