@@ -11,6 +11,7 @@ let initPromise = null;
 export const initKeycloak = (onAuthenticatedCallback) => {
     if (!initPromise) {
         initPromise = keycloak.init({
+            onLoad: 'check-sso',
             pkceMethod: 'S256',
             checkLoginIframe: false,
         });
