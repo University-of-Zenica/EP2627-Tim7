@@ -17,13 +17,15 @@ services:
     command: start-dev --import-realm
     environment:
       KEYCLOAK_ADMIN: admin
-      KEYCLOAK_ADMIN_PASSWORD: admin               //za admina webshopa sifra je Admin.123
+      KEYCLOAK_ADMIN_PASSWORD: admin # za admina webshopa sifra je Admin.123
     ports:
       - "8081:8080"
     volumes:
       - ./docker/realm-export.json:/opt/keycloak/data/import/realm-export.json
+      - keycloak_data:/opt/keycloak/data
     depends_on:
       - postgres
 
 volumes:
   postgres_data:
+  keycloak_data:
